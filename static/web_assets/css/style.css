@@ -330,6 +330,14 @@
         width: 300px;
     }
 }
+@media (max-width: 991.98px) {
+    .navbar-collapse .btn {
+        margin: 10px 16px 15px;
+        display: inline-block !important;
+        width: fit-content;
+        padding: 10px 20px !important;
+    }
+}
 
 .testimonial-carousel .owl-item .testimonial-text,
 .testimonial-carousel .owl-item.center .testimonial-text * {
