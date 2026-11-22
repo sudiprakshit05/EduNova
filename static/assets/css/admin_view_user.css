@@ -1,0 +1,244 @@
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.users-header h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #34304a;
+    margin-bottom: 6px;
+}
+
+.users-header p {
+    color: #9693a8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.users-count-card {
+    background: #fff;
+    border: 1px solid #eeeaf7;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.users-count-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f0edff;
+    color: #6855e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.users-count-card h4 {
+    font-size: 22px;
+    font-weight: 750;
+    color: #34304a;
+    margin: 0;
+}
+
+.users-count-card p {
+    font-size: 12px;
+    color: #9995aa;
+    margin: 3px 0 0;
+}
+
+.users-card {
+    background: #fff;
+    border: 1px solid #eeeaf7;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.users-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #f0eef5;
+}
+
+.users-card-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #34304a;
+    margin: 0;
+}
+
+.users-search {
+    width: 260px;
+    max-width: 100%;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid #e7e4ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    color: #45415d;
+    background: #fcfbff;
+}
+
+.users-search:focus {
+    border-color: #7664ec;
+}
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.users-table thead {
+    background: #faf9fd;
+}
+
+.users-table th {
+    padding: 15px 18px;
+    color: #9691a8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.users-table td {
+    padding: 15px 18px;
+    border-top: 1px solid #f1eff6;
+    color: #555269;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.users-table tbody tr:hover {
+    background: #fcfbff;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 175px;
+}
+
+.user-profile img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0edff;
+}
+
+.user-profile-name {
+    color: #34304a;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.user-profile-label {
+    color: #aaa6b8;
+    font-size: 10px;
+}
+
+.user-email {
+    color: #6b61c8 !important;
+}
+
+.user-gender {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f2f0ff;
+    color: #6855d9;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.user-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    background: #6956e8;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background .2s;
+}
+
+.user-details-btn:hover {
+    background: #5140ca;
+}
+
+.empty-users {
+    text-align: center;
+    padding: 55px 20px;
+    color: #9995aa;
+}
+
+.empty-users i {
+    font-size: 42px;
+    color: #c9c3e9;
+    margin-bottom: 12px;
+}
+
+.empty-users h5 {
+    color: #49445f;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.empty-users p {
+    font-size: 12px;
+}
+
+.no-search-result {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #9995aa;
+    font-size: 13px;
+}
+
+@media(max-width: 576px) {
+    .users-card-header {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .users-search {
+        width: 100%;
+    }
+
+    .users-header h3 {
+        font-size: 20px;
+    }
+}

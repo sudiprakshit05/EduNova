@@ -1,0 +1,191 @@
+{% extends 'admin_master.html' %}
+{% load static %}
+{% block content %}
+<div class="main-panel">
+    <div class="content-wrapper">
+        <!-- Page heading -->
+
+        <div class="users-header">
+            <div>
+                <h3>Registered Users</h3>
+                <p>Manage and view all students registered on EduNova.</p>
+            </div>
+        </div>
+
+        <!-- Total users -->
+
+        <div class="users-count-card">
+            <div class="users-count-icon">
+                <i class="mdi mdi-account-group-outline"></i>
+            </div>
+
+            <div>
+                <h4>{{ users|length }}</h4>
+                <p>Total Registered Users</p>
+            </div>
+        </div>
+
+        <!-- Users table -->
+
+        <div class="users-card">
+
+            <div class="users-card-header">
+                <h4>
+                    <i class="mdi mdi-account-multiple-outline mr-2"
+                       style="color:#6956e8;"></i>
+                    All Users
+                </h4>
+
+                <input
+                    type="text"
+                    id="userSearch"
+                    class="users-search"
+                    placeholder="Search by name, email or phone..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Email Address</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                            <th>School / College</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+
+                        {% for user in users %}
+
+                        <tr class="user-row">
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <!-- User profile -->
+
+                            <td>
+                                <div class="user-profile">
+
+                                    {% if user.img %}
+                                        <img src="{{ user.img.url }}"
+                                             alt="{{ user.name }}">
+                                    {% else %}
+                                        <img src="{% static 'assets/images/profile_icon.jpg' %}"
+                                             alt="User">
+                                    {% endif %}
+
+                                    <div>
+                                        <div class="user-profile-name">
+                                            {{ user.name }}
+                                        </div>
+                                        <div class="user-profile-label">
+                                            EduNova Student
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td class="user-email">
+                                {{ user.email }}
+                            </td>
+
+                            <td>
+                                {{ user.phone }}
+                            </td>
+
+                            <td>
+                                <span class="user-gender">
+                                    {{ user.gender|default:"Not specified" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ user.school_college|default:"Not provided" }}
+                            </td>
+
+                            <!-- Details button -->
+
+                            <td>
+                                <a href="{% url 'user_details' user.id %}"
+                                   class="user-details-btn">
+                                    Details
+                                    <i class="mdi mdi-arrow-right"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-users">
+                                    <i class="mdi mdi-account-off-outline"></i>
+                                    <h5>No Users Found</h5>
+                                    <p>Registered users will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <div class="no-search-result" id="noSearchResult">
+                    No matching users found.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Search functionality -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("userSearch");
+        const rows = document.querySelectorAll(".user-row");
+        const noResult = document.getElementById("noSearchResult");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+
+                const rowText = row.innerText.toLowerCase();
+
+                if (rowText.includes(searchValue)) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+
+            });
+
+            noResult.style.display =
+                (visibleCount === 0 && rows.length > 0)
+                ? "block" : "none";
+
+        });
+
+    });
+</script>
+{% endblock %}

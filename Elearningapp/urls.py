@@ -67,4 +67,8 @@ urlpatterns=[
     path('upload_study_material/<int:id>/',views.upload_study_material,name='upload_study_material'),
     path('delete_study_material/<int:id>/',views.delete_study_material,name='delete_study_material'),
     path('study-material/view/<int:id>/',views.view_study_material,name='view_study_material'),
+    path('admin_view_user',views.admin_view_user,name='admin_view_user'),
+    path('user_details/<int:id>/',views.user_details,name='user_details'),
+    path('admin/remove-user/<int:id>/',views.admin_remove_user,name='admin_remove_user'),
+    path('admin/remove-enrollment/<int:id>/',views.admin_remove_enrollment,name='admin_remove_enrollment'),
 ]

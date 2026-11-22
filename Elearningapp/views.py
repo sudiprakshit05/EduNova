@@ -15,7 +15,10 @@ from django.views.decorators.csrf import csrf_exempt
 from datetime import timedelta
 from django.http import FileResponse
 from django.contrib.auth.hashers import make_password
-
+from django.db.models import Q
+from django.views.decorators.http import require_POST
+from .models import course as CourseModel
+from .models import my_batch as MyBatchModel
 
 import requests
 import random
@@ -2145,3 +2148,115 @@ def test_result(request, attempt_id):
             'user': user
         }
     )
+
+def admin_view_user(request):
+    if not request.session.get('adminemail'):
+        return redirect('adminlogin')
+
+    search_query = request.GET.get('search', '').strip()
+    admin=Elearningadmin.objects.get(email=request.session['adminemail'])
+    users = elearning_users.objects.all().order_by('-id')
+
+    # Search by name, email or phone
+    if search_query:
+        users = users.filter(
+            Q(name__icontains=search_query) |
+            Q(email__icontains=search_query) |
+            Q(phone__icontains=search_query)
+        )
+
+    context = {
+        'users': users,
+        'total_users': users.count(),
+        'search_query': search_query,
+        'admin': admin
+    }
+
+    return render(request, 'admin_view_user.html', context)
+
+
+# ==========================================
+# ADMIN - VIEW USER DETAILS
+# ==========================================
+
+def user_details(request, id):
+
+    # Check admin login
+    if 'adminemail' not in request.session:
+        return redirect('/adminlogin')
+
+    user = get_object_or_404(elearning_users, id=id)
+    admin=Elearningadmin.objects.get(email=request.session['adminemail'])
+    # Get all enrollments of this student
+    batches = MyBatchModel.objects.filter(user_email=user.email)
+
+    enrollments = []
+
+    for batch in batches:
+
+        course_obj = CourseModel.objects.filter(id=batch.course_id).first() #safely get the course object, returns None if not found 
+
+        if course_obj:
+            enrollments.append({
+                'batch': batch,
+                'course': course_obj
+            })
+
+    context = {
+        'user': user,
+        'enrollments': enrollments,
+        'admin': admin
+    }
+
+    return render(request, 'user_details.html', context)
+
+
+# ==========================================
+# ADMIN - REMOVE USER
+# ==========================================
+
+def admin_remove_user(request, id):
+
+    # Check admin login
+    if 'adminemail' not in request.session:
+        return redirect('/adminlogin')
+
+    user = get_object_or_404(elearning_users, id=id)
+
+    # Remove all enrollments belonging to this user
+    MyBatchModel.objects.filter(
+        user_email=user.email
+    ).delete()
+
+    # Remove student account
+    user.delete()
+
+    messages.success(
+        request,
+        'Student account and associated enrollments removed successfully.'
+    )
+
+    return redirect('/admin_view_user')
+
+
+# ==========================================
+# ADMIN - REMOVE INDIVIDUAL ENROLLMENT
+# ==========================================
+
+def admin_remove_enrollment(request, id):
+    # Check admin login
+    if 'adminemail' not in request.session:
+        return redirect('/adminlogin')
+    batch = get_object_or_404(MyBatchModel, id=id)
+    # Get student email before deleting enrollment
+    user_email = batch.user_email
+    # Remove only this enrollment
+    batch.delete()
+    messages.success(
+        request,
+        'Course enrollment removed successfully.'
+    )
+    # Return to the same student's details page
+    user = get_object_or_404(elearning_users,email=user_email)
+
+    return redirect('user_details',id=user.id)

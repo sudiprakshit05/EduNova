@@ -635,8 +635,12 @@
                         <span class="stat-description">
                             Registered student accounts
                         </span>
-                        <i class="mdi mdi-account-group-outline"
-                           style="color:#ee8656;font-size:19px;"></i>
+
+                        <a href="{% url 'admin_view_user' %}"
+                           class="stat-link">
+                            View users
+                            <i class="mdi mdi-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -731,13 +735,14 @@
                         <i class="mdi mdi-chevron-right"></i>
                     </a>
 
-                    <div class="quick-link">
+                    <a href="{% url 'admin_view_user' %}"
+                       class="quick-link">
                         <span>
-                            <i class="mdi mdi-account-school-outline me-2"></i>
-                            Registered Students
+                            <i class="mdi mdi-account-multiple-outline me-2"></i>
+                            View All users
                         </span>
-                        <span>{{ stu|default_if_none:0 }}</span>
-                    </div>
+                        <i class="mdi mdi-chevron-right"></i>
+                    </a>
 
                     <div class="quick-link">
                         <span>
