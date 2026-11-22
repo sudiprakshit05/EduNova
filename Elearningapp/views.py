@@ -563,23 +563,37 @@ def reset_password(request):
 
     return render(request, 'reset_password.html')    
 
-def before_payment(request,id):
-    course1=course.objects.get(id=id) # Get the course object based on the provided id 
-    user=elearning_users.objects.all()
-    if request.session.has_key('email'):
-        eid=request.session['email']# Get the email of the logged-in user from the session 
-        user=elearning_users.objects.get(email=eid)# Retrieve the user object based on the email
-        if(request.method=="POST"):
-            user_email=request.POST['email']
-            course_taken_date=datetime.now().strftime('%Y-%m-%d')  # Get the current date and time as the course taken date
-            my_batch1=my_batch(course_id=id,user_email=user_email,course_taken_date=course_taken_date,status="Active")# Create a new instance of the my_batch model with the provided course and user details
-            my_batch1.save()
-            messages.success(request,'batch added successfully')  # Display a success message to the user
-            return redirect('/user_dashboard')
-        return render(request, 'before_payment.html',{'course': course1,'user': user})
-    
-    else:  
-        return redirect('/user_login')  # Redirect to login page if user is not logged in      
+def before_payment(request, id):
+
+    if not request.session.get('email'):
+        return redirect('/user_login')
+
+    course1 = get_object_or_404(course, id=id)
+
+    user = get_object_or_404(
+        elearning_users,
+        email=request.session['email']
+    )
+
+    # Check whether the student is already enrolled
+    existing_batch = MyBatchModel.objects.filter(
+        course_id=id,
+        user_email=user.email,
+        status="Active"
+    ).exists()
+
+    if existing_batch:
+        messages.info(request, 'You have already enrolled in this course.')
+        return redirect('/user_dashboard')
+
+    return render(
+        request,
+        'before_payment.html',
+        {
+            'course': course1,
+            'user': user
+        }
+    )  # Redirect to login page if user is not logged in      
     
 def create_cashfree_order(request, id):
 
@@ -592,7 +606,7 @@ def create_cashfree_order(request, id):
     user = get_object_or_404(elearning_users, email=eid)
 
     # Check if user already purchased this course
-    existing_batch = my_batch.objects.filter(
+    existing_batch = MyBatchModel.objects.filter(
         course_id=id,
         user_email=user.email,
         status="Active"
@@ -966,7 +980,7 @@ def cashfree_payment_success(request):
         )
 
         # Check whether this course is already enrolled
-        existing_batch = my_batch.objects.filter(
+        existing_batch = MyBatchModel.objects.filter(
             course_id=course_id,
             user_email=user_email
         ).first()
@@ -978,7 +992,7 @@ def cashfree_payment_success(request):
                 '%Y-%m-%d'
             )
 
-            my_batch1 = my_batch(
+            my_batch1 = MyBatchModel(
                 course_id=course_id,
                 user_email=user_email,
                 course_taken_date=course_taken_date,
@@ -1086,7 +1100,7 @@ def my_batch(request):
         eid=request.session['email']# Get the email of the logged-in user from the session 
         user=elearning_users.objects.get(email=eid)# Retrieve the user object based on the email
         ename=user.name # Get the name of the logged-in user from the user object 
-        batches=my_batch.objects.filter(user_email=eid)  # Retrieve all batches associated with the logged-in user's email
+        batches=MyBatchModel.objects.filter(user_email=eid)  # Retrieve all batches associated with the logged-in user's email
         course_list=[] # Create an empty list to store course objects corresponding to the user's batches
         for batch in batches:
             try:
@@ -1138,7 +1152,7 @@ def student_view_batch(request, id):
         materials=StudyMaterial.objects.filter(course=batche).order_by('-uploaded_at')  # Get study materials for this course, ordered by upload date
 
         # Check student's enrollment in this course
-        batch = my_batch.objects.filter(
+        batch = MyBatchModel.objects.filter(
             user_email=eid,
             course_id=id,
             status='Active'

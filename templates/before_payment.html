@@ -347,6 +347,11 @@
             if (!data.success) {
                 if (data.already_purchased) {
                     alert("You have already purchased this course.");
+
+                    button.disabled = false;
+                    button.innerText = "Pay Now";
+
+                    window.location.href = "/user_dashboard";
                     return;
                 }
                 alert("Unable to create payment order.");
