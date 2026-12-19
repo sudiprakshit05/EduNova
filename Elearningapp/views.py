@@ -1349,7 +1349,7 @@ def teacher_view_batch(request, id):
         eid = request.session['email']
         Teacher = teacher.objects.get(email=eid)
         batche=course.objects.get(id=id)  # Retrieve the course object based on the provided ID
-        total_students = my_batch.objects.filter(course_id=id, status='Active').count()  # Count the number of active students in the batch with the given course ID
+        total_students = MyBatchModel.objects.filter(course_id=id, status='Active').count()  # Count the number of active students in the batch with the given course ID
         # Check whether this teacher is assigned to this course
         assigned = courseassign.objects.filter(
             teacherid=str(Teacher.id),
