@@ -1921,7 +1921,7 @@ def student_practice_tests(request):
         return redirect('user_login')
 
     # Get courses purchased by the student
-    batches = my_batch.objects.filter(
+    batches = MyBatchModel.objects.filter(
         user_email=student_email,
         status='Active'
     )
@@ -1985,7 +1985,7 @@ def start_practice_test(request, test_id):
         )
 
     # Check student enrollment
-    enrolled = my_batch.objects.filter(
+    enrolled = MyBatchModel.objects.filter(
         user_email=student_email,
         course_id=str(test.course.id), # Filter by course ID 
         status='Active'
