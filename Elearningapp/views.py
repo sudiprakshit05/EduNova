@@ -1933,7 +1933,8 @@ def student_practice_tests(request):
 
     # Get tests for those courses
     tests = PracticeTest.objects.filter(
-        course_id__in=course_ids
+        course_id__in=course_ids,
+        end_time__gte=timezone.now()  # Only show tests that haven't ended yet
     ).order_by('start_time')
 
     return render(
