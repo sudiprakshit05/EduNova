@@ -584,7 +584,7 @@ def before_payment(request, id):
 
     if existing_batch:
         messages.info(request, 'You have already enrolled in this course.')
-        return redirect('/user_dashboard')
+        return redirect('/')
 
     return render(
         request,
@@ -1062,12 +1062,12 @@ def cashfree_payment_success(request):
     # UNKNOWN / NO PAYMENT STATUS
     # =====================================================
 
-    payment_record.payment_status = "PENDING"
-    payment_record.save()
+    # payment_record.payment_status = "PENDING"
+    # payment_record.save()
 
     return render(
         request,
-        "payment_pending.html",
+        "pending_payment.html",
         {
             "order_id": order_id,
             "course_id": payment_record.course_id

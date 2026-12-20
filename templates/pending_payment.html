@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Payment Pending - EduNova</title>
+    <title>Payment Pending | EduNova</title>
 
     <style>
         * {
@@ -14,8 +14,8 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8faff, #f3e8ff);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -25,67 +25,165 @@
 
         .payment-card {
             width: 100%;
-            max-width: 500px;
+            max-width: 490px;
             background: #ffffff;
-            border-radius: 12px;
-            padding: 40px 30px;
+            border-radius: 20px;
+            padding: 45px 35px;
             text-align: center;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 15px 50px rgba(43, 55, 110, 0.10);
+            border: 1px solid #edf0ff;
         }
 
         .brand {
-            color: #0d6efd;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 25px;
+            font-size: 25px;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
         }
 
-        .icon {
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 20px;
+        .brand span {
+            color: #9333ea;
+        }
+
+        .icon-wrapper {
+            width: 100px;
+            height: 100px;
+            background: #fff7e6;
             border-radius: 50%;
-            background: #fff3cd;
-            color: #f0ad00;
-            font-size: 38px;
-            line-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 8px solid #fffaf0;
+        }
+
+        .pending-icon {
+            font-size: 45px;
+            color: #e9a008;
             font-weight: bold;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #fff4d6;
+            color: #b77900;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 17px;
         }
 
         h1 {
-            color: #222;
-            margin-bottom: 12px;
-            font-size: 28px;
+            color: #20243a;
+            font-size: 29px;
+            font-weight: 750;
+            margin-bottom: 13px;
         }
 
-        p {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 25px;
+        .description {
+            color: #777e91;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 28px;
         }
 
-        .order-id {
-            background: #f5f5f5;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: #555;
+        .order-box {
+            background: #f7f8ff;
+            border: 1px solid #e6e8ff;
+            border-radius: 12px;
+            padding: 17px;
             margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .order-label {
+            color: #858ba0;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .order-value {
+            color: #343b62;
+            font-size: 14px;
+            font-weight: 700;
             word-break: break-all;
         }
 
+        .info-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 28px;
+        }
+
+        .info-icon {
+            color: #3b82f6;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .info-message p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
         .dashboard-btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 6px;
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 9px;
             text-decoration: none;
-            font-weight: 600;
-            background: #eeeeee;
-            color: #333;
+            font-size: 15px;
+            font-weight: 650;
+            color: white;
+            background: linear-gradient(110deg, #4f46e5, #9333ea);
+            transition: 0.3s ease;
         }
 
         .dashboard-btn:hover {
-            background: #dddddd;
+            background: linear-gradient(110deg, #4338ca, #7e22ce);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+        }
+
+        .footer-text {
+            color: #a0a5b5;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .payment-card {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .brand {
+                margin-bottom: 28px;
+            }
         }
     </style>
 </head>
@@ -94,27 +192,48 @@
 
     <div class="payment-card">
 
-        <div class="brand">EduNova</div>
+        <div class="brand">Edu<span>Nova</span></div>
 
-        <div class="icon">!</div>
+        <div class="icon-wrapper">
+            <div class="pending-icon">⏳</div>
+        </div>
 
-        <h1>Payment Pending</h1>
+        <div class="status-badge">
+            PAYMENT PROCESSING
+        </div>
 
-        <p>
-            Your payment is currently being processed.
-            Please wait for the payment status to be updated.
+        <h1>Payment Pending!</h1>
+
+        <p class="description">
+            Your payment request has been received and is currently
+            being processed. Please wait while we confirm your
+            transaction.
         </p>
 
         {% if order_id %}
-        <div class="order-id">
-            <strong>Order ID:</strong><br>
-            {{ order_id }}
+        <div class="order-box">
+            <div class="order-label">Transaction Order ID</div>
+            <div class="order-value">{{ order_id }}</div>
         </div>
         {% endif %}
 
-        <a href="/user_dashboard" class="dashboard-btn">
-            Back to Dashboard
+        <div class="info-message">
+            <span class="info-icon">ⓘ</span>
+            <p>
+                Please do not attempt another payment for the same
+                course while this transaction is pending. Your
+                payment status will be updated once confirmation
+                is received.
+            </p>
+        </div>
+
+        <a href="/" class="dashboard-btn">
+            ← Back to Home
         </a>
+
+        <div class="footer-text">
+            © EduNova | Empowering Learning Through Technology
+        </div>
 
     </div>
 
